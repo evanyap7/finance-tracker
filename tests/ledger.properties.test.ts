@@ -36,8 +36,6 @@ const EPOCH = Date.UTC(1899, 11, 30);
 const iso = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 const serialDay = fc.integer({ min: 1, max: 100_000 });
 
-// ---- formatSheetDate -------------------------------------------------------
-
 test("empty and missing sheet cells give an empty date", () => {
   assert.equal(formatSheetDate(undefined), "");
   assert.equal(formatSheetDate(""), "");
@@ -79,8 +77,6 @@ test("a formatted serial is always a YYYY-MM-DD date", () => {
   }));
 });
 
-// ---- summarizeByCurrency ---------------------------------------------------
-
 test("each currency's income and expenses are the sums of its own transactions", () => {
   check(fc.property(entries, (txs) => {
     const summary = summarizeByCurrency(txs);
@@ -113,8 +109,6 @@ test("transaction order does not change the summary", () => {
     }
   }));
 });
-
-// ---- expenseBreakdown ------------------------------------------------------
 
 test("breakdown amounts add up to the expenses in that currency", () => {
   check(fc.property(entries, currency, (txs, c) => {
@@ -162,8 +156,6 @@ test("income and other currencies never leak into the breakdown", () => {
     assert.deepEqual(expenseBreakdown(txs, c), expenseBreakdown(keep, c));
   }));
 });
-
-// ---- filterTransactions ----------------------------------------------------
 
 const typeFilter = fc.constantFrom("all", "income", "expense" as const);
 const categoryFilter = fc.constantFrom("all", "Food", "Shopping", "Transport", "Bills", "Other", "Travel");
@@ -227,8 +219,6 @@ test("filtering twice gives the same result as once", () => {
   }));
 });
 
-// ---- formatCurrency --------------------------------------------------------
-
 const money = fc.integer({ min: -100_000_000_000, max: 100_000_000_000 }).map((c) => c / 100);
 const decimals = (s: string) => (s.includes(".") ? s.split(".")[1].replace(/\D/g, "").length : 0);
 
@@ -252,8 +242,6 @@ test("the formatted amount round-trips to the value, to the displayed precision"
     assert.ok(Math.abs(shown - v) <= 0.5 * 10 ** -digits + 1e-9, `${v} ${c}`);
   }));
 });
-
-// ---- transactionSchema -----------------------------------------------------
 
 const validInput = fc.record({
   date: fc.string({ minLength: 1, maxLength: 12 }),
