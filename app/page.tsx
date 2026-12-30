@@ -65,16 +65,13 @@ export default function Home() {
   const [submitting, setSubmitting] = useState(false);
   const [reportingCurrency, setReportingCurrency] = useState<Currency>("EUR");
 
-  // Filter & Search states
   const [searchQuery, setSearchQuery] = useState("");
   const [filterType, setFilterType] = useState<"all" | "expense" | "income">("all");
   const [filterCategory, setFilterCategory] = useState<string>("all");
 
-  // Confirmation modal state
   const [archiveTargetId, setArchiveTargetId] = useState<string | null>(null);
   const [isArchiving, setIsArchiving] = useState(false);
 
-  // Toast notification
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const [form, setForm] = useState({
@@ -123,7 +120,6 @@ export default function Home() {
 
   const netCashFlow = selectedSummary.income - selectedSummary.expenses;
 
-  // Category spending breakdown for selected currency
   const categoryExpenses = useMemo(
     () =>
       expenseBreakdown(transactions, reportingCurrency).map((row) => ({
@@ -133,7 +129,6 @@ export default function Home() {
     [transactions, reportingCurrency]
   );
 
-  // Filtered transactions
   const filteredTransactions = useMemo(
     () => filterTransactions(transactions, filterType, filterCategory, searchQuery),
     [transactions, filterType, filterCategory, searchQuery]
@@ -212,12 +207,10 @@ export default function Home() {
 
   return (
     <main className="min-h-screen relative overflow-hidden pb-20 pt-6 px-4 sm:px-6 lg:px-8">
-      {/* Decorative ambient blurred glowing orbs */}
       <div className="pointer-events-none fixed -top-24 -left-20 h-96 w-96 rounded-full bg-pink-200/50 blur-3xl" />
       <div className="pointer-events-none fixed top-1/3 -right-20 h-96 w-96 rounded-full bg-rose-200/40 blur-3xl" />
       <div className="pointer-events-none fixed bottom-10 left-1/3 h-80 w-80 rounded-full bg-fuchsia-200/30 blur-3xl" />
 
-      {/* Floating Toast Notification */}
       {toastMessage && (
         <div className="fixed top-5 right-5 z-50 animate-bounce transition duration-300">
           <div className="flex items-center gap-2.5 rounded-2xl bg-white/95 px-5 py-3.5 shadow-xl shadow-pink-500/15 border border-pink-200 text-pink-900 font-medium text-sm backdrop-blur-md">
@@ -227,7 +220,6 @@ export default function Home() {
         </div>
       )}
 
-      {/* Custom Sweet Archive Modal */}
       {archiveTargetId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-xs p-4">
           <div className="glass-panel w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl border border-pink-200 animate-in fade-in zoom-in duration-200">
@@ -263,7 +255,6 @@ export default function Home() {
       )}
 
       <div className="mx-auto max-w-6xl relative z-10">
-        {/* Header section */}
         <header className="mb-8 rounded-3xl glass-panel p-6 sm:p-8 relative overflow-hidden">
           <div className="absolute top-0 right-0 -mr-6 -mt-6 h-36 w-36 rounded-full bg-pink-100/50 blur-2xl pointer-events-none" />
           
@@ -282,7 +273,6 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Currency Selector Pill */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 bg-pink-50/60 p-2.5 sm:p-3 rounded-2xl border border-pink-100 self-start md:self-auto">
               <span className="text-xs font-semibold text-pink-700 uppercase tracking-wider pl-1">
                 👛 Summary Currency:
@@ -304,9 +294,7 @@ export default function Home() {
           </div>
         </header>
 
-        {/* Hero Summary Cards */}
         <section className="mb-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {/* Net Cash Flow Card */}
           <div className="glass-panel glass-panel-hover rounded-3xl p-6 relative overflow-hidden border border-pink-100">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -328,7 +316,6 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Income Card */}
           <div className="glass-panel glass-panel-hover rounded-3xl p-6 relative overflow-hidden border border-pink-100">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -346,7 +333,6 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Expenses Card */}
           <div className="glass-panel glass-panel-hover rounded-3xl p-6 relative overflow-hidden border border-pink-100 sm:col-span-2 lg:col-span-1">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -365,7 +351,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Category Expense Breakdown (Visual Spending Bar) */}
         {categoryExpenses.length > 0 && (
           <section className="mb-8 rounded-3xl glass-panel p-6 border border-pink-100">
             <div className="flex items-center justify-between mb-4">
@@ -380,7 +365,6 @@ export default function Home() {
               </span>
             </div>
 
-            {/* Segmented colored progress bar */}
             <div className="h-4 w-full overflow-hidden rounded-full bg-pink-100/60 flex shadow-inner mb-4">
               {categoryExpenses.map((cat, idx) => {
                 const colors = [
@@ -404,7 +388,6 @@ export default function Home() {
               })}
             </div>
 
-            {/* Category pills list */}
             <div className="flex flex-wrap gap-2 pt-1">
               {categoryExpenses.map((cat) => (
                 <div
@@ -426,7 +409,6 @@ export default function Home() {
           </section>
         )}
 
-        {/* Other currencies breakdown */}
         {Object.entries(summaryByCurrency).some(
           ([currency]) => currency !== reportingCurrency
         ) && (
@@ -472,9 +454,7 @@ export default function Home() {
           </section>
         )}
 
-        {/* Form and Transaction List Grid */}
         <section className="grid gap-8 lg:grid-cols-[400px_1fr] items-start">
-          {/* Add Transaction Card */}
           <form
             onSubmit={handleSubmit}
             className="rounded-3xl glass-panel p-6 shadow-sm border border-pink-200 relative overflow-hidden"
@@ -494,7 +474,6 @@ export default function Home() {
             </div>
 
             <div className="space-y-4">
-              {/* Type Switcher: Segmented cute toggle */}
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                   Entry Type
@@ -525,7 +504,6 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Date & Currency row */}
               <div className="grid grid-cols-2 gap-3">
                 <label className="block">
                   <span className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
@@ -565,7 +543,6 @@ export default function Home() {
                 </label>
               </div>
 
-              {/* Category */}
               <label className="block">
                 <span className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                   Category
@@ -588,7 +565,6 @@ export default function Home() {
                 </select>
               </label>
 
-              {/* Amount with Quick Add buttons */}
               <div>
                 <span className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                   Amount
@@ -611,7 +587,6 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Quick Add Amount Chips */}
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {[5, 10, 20, 50, 100].map((amt) => (
                     <button
@@ -635,7 +610,6 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Note */}
               <label className="block">
                 <span className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                   Sweet Note (Optional)
@@ -652,7 +626,6 @@ export default function Home() {
                 />
               </label>
 
-              {/* Submit Button */}
               <button
                 type="submit"
                 disabled={submitting}
@@ -664,9 +637,7 @@ export default function Home() {
             </div>
           </form>
 
-          {/* Transactions List with Filters & Search */}
           <section className="rounded-3xl glass-panel p-6 shadow-sm border border-pink-200">
-            {/* Section Header */}
             <div className="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2">
@@ -693,9 +664,7 @@ export default function Home() {
               </button>
             </div>
 
-            {/* Filter and Search Bar */}
             <div className="mb-5 flex flex-col sm:flex-row gap-3">
-              {/* Search input */}
               <div className="relative flex-1">
                 <input
                   type="text"
@@ -715,7 +684,6 @@ export default function Home() {
                 )}
               </div>
 
-              {/* Type Filter Buttons */}
               <div className="flex gap-1 rounded-xl bg-pink-100/60 p-1 border border-pink-200 self-start sm:self-auto">
                 {(["all", "expense", "income"] as const).map((type) => (
                   <button
@@ -733,7 +701,6 @@ export default function Home() {
                 ))}
               </div>
 
-              {/* Category Filter Dropdown */}
               <select
                 value={filterCategory}
                 onChange={(e) => setFilterCategory(e.target.value)}
@@ -748,7 +715,6 @@ export default function Home() {
               </select>
             </div>
 
-            {/* Content states */}
             {loading ? (
               <div className="py-16 text-center">
                 <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-pink-100 text-2xl animate-spin">
@@ -788,14 +754,12 @@ export default function Home() {
                       className="group flex items-center justify-between rounded-2xl border border-pink-100/90 bg-white/80 p-4 transition-all hover:bg-white hover:border-pink-300 hover:shadow-md hover:shadow-pink-500/5"
                     >
                       <div className="flex items-center gap-3.5 min-w-0">
-                        {/* Category Avatar */}
                         <div
                           className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${meta.bg} ${meta.border} border text-xl shadow-2xs`}
                         >
                           {meta.emoji}
                         </div>
 
-                        {/* Details */}
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
                             <p className="font-bold text-slate-800 truncate text-sm">
@@ -820,7 +784,6 @@ export default function Home() {
                         </div>
                       </div>
 
-                      {/* Right Amount & Archive Action */}
                       <div className="flex items-center gap-3 shrink-0">
                         <div className="text-right">
                           <p
@@ -857,7 +820,6 @@ export default function Home() {
           </section>
         </section>
 
-        {/* Footer */}
         <footer className="mt-16 text-center border-t border-pink-100 pt-8 pb-4">
           <div className="inline-flex flex-col sm:flex-row items-center gap-2 rounded-2xl bg-white/60 px-6 py-3 border border-pink-200/60 shadow-xs backdrop-blur-md">
             <span className="text-sm">🌸</span>
